@@ -13,7 +13,9 @@
 
 ## Skills
 
-- [lottery-analysis skill](https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/SKILL.md) — 开奖数据的获取、解析与统计分析方法（和值走势、三态比例、冷热遗漏、马尔可夫转移概率、冷热摆动动量），附可直接运行的 Python 脚本
+- [lottery-analysis skill](https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/SKILL.md) — 一条命令生成最新一期彩票数据分析报告：开奖数据的获取、解析与统计分析方法（和值走势、三态比例、冷热遗漏、马尔可夫转移概率、冷热摆动动量），附可直接运行的 Python 脚本
+  - [Skills 索引与安装方法](https://ai-caipiao.github.io/ai-caipiao/skills/README.md) — Hermes、OpenClaw（大龙虾）、WorkBuddy 等的安装命令
+  - [示例报告](https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/examples/report-ssq.md) — 双色球第 2026138 期真实数据生成的完整报告
   - [算法参考](https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/references/algorithms.md)
   - [数据源参考](https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/references/data-sources.md)
   - [取数脚本](https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/scripts/fetch_draws.py)

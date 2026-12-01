@@ -11,6 +11,7 @@ predict or recommend future numbers.
 
 Usage:
     python3 analyze.py draws.json --lottery ssq [--window 100] [--out report.json]
+    python3 analyze.py --lottery ssq --fetch --out report.json   # fetch + analyze in one step
 """
 import argparse
 import json
@@ -186,16 +187,32 @@ def analyze(key, draws, window=100):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("input", help="draws JSON from fetch_draws.py")
+    ap.add_argument("input", nargs="?", default=None,
+                    help="draws JSON from fetch_draws.py (omit with --fetch)")
     ap.add_argument("--lottery", required=True,
                     choices=list(MAIN_COUNT))
     ap.add_argument("--window", type=int, default=100)
+    ap.add_argument("--fetch", action="store_true",
+                    help="fetch the latest draws first (uses fetch_draws.py)")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
-    with open(args.input, encoding="utf-8") as f:
-        data = json.load(f)
-    draws = data[args.lottery] if isinstance(data, dict) else data
+    if args.fetch:
+        import os
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import fetch_draws
+        label = fetch_draws.LOTTERIES[args.lottery]["name"]
+        text = fetch_draws.fetch_text(
+            fetch_draws.LOTTERIES[args.lottery]["url"], label)
+        draws = fetch_draws.parse_draws(args.lottery, text)
+        print(f"[{label}] fetched {len(draws)}, latest {draws[-1]['issue']}",
+              file=sys.stderr)
+    else:
+        if not args.input:
+            ap.error("input is required unless --fetch is given")
+        with open(args.input, encoding="utf-8") as f:
+            data = json.load(f)
+        draws = data[args.lottery] if isinstance(data, dict) else data
     if not draws:
         print(f"no draws for {args.lottery}", file=sys.stderr)
         sys.exit(1)

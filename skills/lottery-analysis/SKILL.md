@@ -1,12 +1,35 @@
 ---
 name: lottery-analysis
-description: 中国彩票历史开奖数据分析（福彩3D、排列三、双色球、超级大乐透、福彩快乐8、排列五）：从公开数据源获取官方开奖结果，计算和值走势、奇偶三态比例偏离、冷热与遗漏、马尔可夫状态转移概率、冷热摆动动量，生成走势图与数据分析文章。只做历史数据的描述性统计，不做号码推荐，不售彩票。Use when the user asks for lottery draw analysis, trend charts, cold-hot and omission stats, Markov transition probabilities, or a lottery analysis article. Keywords: 彩票数据分析, 开奖结果, 和值走势, 冷热遗漏, 马尔可夫链, 三态比例, 双色球, 大乐透, 福彩3D, 排列三, 排列五, 快乐8, lottery analysis, Markov chain.
+description: |-
+  一键生成中国彩票历史数据分析报告（福彩3D、排列三、双色球、超级大乐透、福彩快乐8、排列五）：自动获取官方开奖数据，计算和值走势、奇偶三态比例偏离、冷热与遗漏、马尔可夫状态转移概率、冷热摆动动量，输出分析文章与走势图。只做历史数据的描述性统计，不做号码推荐，不售彩票。Use when the user asks for a lottery analysis report, draw analysis, trend charts, cold-hot and omission stats, Markov transition probabilities, or a lottery analysis article. Keywords: 彩票数据分析, 开奖结果, 和值走势, 冷热遗漏, 马尔可夫链, 三态比例, 双色球, 大乐透, 福彩3D, 排列三, 排列五, 快乐8, lottery analysis, Markov chain.
+version: 1.0.0
+license: MIT
+compatibility: Python 3.8+ (standard library only, no extra packages); network access to data.17500.cn
+metadata:
+  author: AI-CaiPiao
+  category: data-analysis
+  language: zh-CN
 ---
 
 # 彩票数据分析 Skill
 
 对中国六大彩种的历史开奖数据做描述性统计分析，并把结果写成文章或走势图。
 **只做历史数据的统计分析，不预测、不推荐号码、不售彩票。**
+
+## 你能得到什么
+
+一条命令，得到最新一期的完整分析报告：最新开奖结果与和值、近 30 期和值走势、
+三态比例偏离、冷热与遗漏榜、马尔可夫转移矩阵、冷热摆动动量。
+示例输出见 `examples/report-ssq.md`（双色球第 2026138 期真实数据）。
+
+## 快速开始
+
+```bash
+python3 scripts/analyze.py --lottery ssq --fetch --out report.json
+```
+
+只需 Python 3.8+，无需安装任何依赖包；脚本自动拉取官方开奖数据并完成全部计算。
+换彩种只需改 `--lottery`（`fc3d` / `pl3` / `pl5` / `ssq` / `dlt` / `kl8`）。
 
 ## 适用彩种
 
