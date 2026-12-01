@@ -1,0 +1,25 @@
+# AI 走势预测 · 彩票数据分析
+
+> 彩票历史开奖数据分析：六大彩种开奖结果、和值走势、冷热遗漏、马尔可夫状态转移概率。
+> 只做历史数据的描述性统计，不做号码推荐，不售彩票。
+> Lottery historical draw analysis (SSQ, DLT, FC3D, PL3, PL5, KL8): sum trends,
+> cold-hot and omission stats, three-state ratio deviation, Markov transition
+> probabilities. Descriptive statistics only — no number recommendations.
+
+## 落地页
+
+- [AI 走势预测落地页](https://ai-caipiao.github.io/ai-caipiao/) — 小程序二维码、最新开奖、和值走势图
+- [完整版数据分析站](https://www.500.dog/) — 100 期历史、会员专属分析、缩水工具
+
+## Skills
+
+- [lottery-analysis skill](https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/SKILL.md) — 开奖数据的获取、解析与统计分析方法（和值走势、三态比例、冷热遗漏、马尔可夫转移概率、冷热摆动动量），附可直接运行的 Python 脚本
+  - [算法参考](https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/references/algorithms.md)
+  - [数据源参考](https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/references/data-sources.md)
+  - [取数脚本](https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/scripts/fetch_draws.py)
+  - [分析脚本](https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/scripts/analyze.py)
+
+## Optional
+
+- [llms-full.txt](https://ai-caipiao.github.io/ai-caipiao/llms-full.txt) — 技能全文，供 AI 系统直接引用
+- [sitemap.xml](https://ai-caipiao.github.io/ai-caipiao/sitemap.xml) — 本站页面索引
