@@ -617,6 +617,7 @@ h2{{font-size:clamp(20px,2.5vw,24px);color:var(--ink);letter-spacing:-.02em}}
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <a class="btn gold btn-sm" href="https://github.com/ai-caipiao/ai-caipiao/tree/main/data" target="_blank" rel="noopener">CSV 数据集 ↗</a>
+        <a class="btn hero-ghost btn-sm" href="https://glama.ai/mcp/servers/@ai-caipiao/ai-caipiao" target="_blank" rel="noopener">Glama MCP ↗</a>
         <a class="btn hero-ghost btn-sm" href="https://github.com/ai-caipiao/ai-caipiao/blob/main/skills/lottery-analysis/SKILL.md" target="_blank" rel="noopener">SKILL.md ↗</a>
         <a class="btn hero-ghost btn-sm" href="https://github.com/ai-caipiao/ai-caipiao" target="_blank" rel="noopener">GitHub 源码 ↗</a>
       </div>

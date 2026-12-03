@@ -7,6 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8+%20%E9%9B%B6%E4%BE%9D%E8%B5%96-15803d?style=flat-square)](#项目结构)
 [![Daily Sync](https://img.shields.io/github/actions/workflow/status/ai-caipiao/ai-caipiao/update-draws.yml?label=Daily%20Sync&style=flat-square)](.github/workflows/update-draws.yml)
+[![ai-caipiao MCP server](https://glama.ai/mcp/servers/@ai-caipiao/ai-caipiao/badges/score.svg)](https://glama.ai/mcp/servers/@ai-caipiao/ai-caipiao)
 
 **只做历史开奖数据的描述性统计与组合数学计算，不做号码推荐，不售彩票。**
 
@@ -74,6 +75,12 @@ print(df.head())
 - `analyze_lottery_history`：计算近 30/100 期三态比例偏离、冷热遗漏榜、一阶马尔可夫转移概率、摆动动量
 - `calculate_bet_count`：计算双色球、大乐透（支持 3 元/注追加）、3D/排列三和值包号注数与金额
 - `generate_rotation_matrix`：数学集合覆盖生成中6保5 / 中6保4 / 中5保4 缩水矩阵并统计节省注数比例
+
+### Glama MCP 目录与在线调试
+
+本项目已收录于 [Glama MCP Server 目录（ai-caipiao）](https://glama.ai/mcp/servers/@ai-caipiao/ai-caipiao)：可在页面中直接浏览工具列表与质量评分，或通过 [MCP Inspector](https://glama.ai/mcp/inspector) 在线测试服务器能力。
+
+[![ai-caipiao/ai-caipiao MCP server](https://glama.ai/mcp/servers/@ai-caipiao/ai-caipiao/badges/score.svg)](https://glama.ai/mcp/servers/@ai-caipiao/ai-caipiao)
 
 ---
 
