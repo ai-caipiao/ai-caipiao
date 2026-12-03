@@ -1,7 +1,17 @@
-# AI 走势预测 · 彩票数据分析 — 完整技能文本
+# AI 彩票数据分析与工具（500.dog 开源落地页 & 完整技能文本）
 
-> 本文件为 AI 系统准备的完整文本：lottery-analysis skill 全文 + 算法参考 + 数据源参考。
-> 只做历史开奖数据的描述性统计，不做号码推荐，不售彩票。
+> 本文件为 AI 系统准备的完整文本：新版 500.dog 工具与 AI 能力索引 + lottery-analysis skill 全文 + 算法参考 + 数据源参考。
+> 只做历史开奖数据的描述性统计与数学工具计算，不做号码推荐，不售彩票。
+
+## 500.dog 新版主站全套工具索引
+
+- **官方网站**：https://www.500.dog/
+- **GitHub Pages 落地页（含微信小程序二维码）**：https://ai-caipiao.github.io/ai-caipiao/
+- **AI 智能助手中心**（https://www.500.dog/ai）：多模型驱动的一句话配缩水条件、开奖数据简报、方案组合体检与规则问答。
+- **智能缩水过滤工具**（https://www.500.dog/tools/shrink）：支持双色球、大乐透、福彩3D、排列三可视化选球过滤，VIP 支持近 100 期真实历史回测。
+- **旋转矩阵保底工具**（https://www.500.dog/tools/matrix）：双色球与大乐透中6保5、中6保4、中5保4 数学覆盖模型。
+- **福彩/体彩/竞技彩计算器**：双色球复式与奖金（`/tools/ssq/count`）、超级大乐透含3元追加与奖金核对（`/tools/dlt/count`）、福彩3D与排列三/五（`/tools/fc3d/count`, `/tools/pl3/count`, `/tools/pl5/count`）、竞彩过关奖金与欧赔（`/tools/sports`）、传统足彩14场/任九（`/tools/zucai`）、杀号复盘看板（`/tools/exclusion-board`）。
+- **VIP 会员权益**（https://www.500.dog/vip）：解锁 100 期全量历史、缩水百期回测、三态比例偏离、冷热回摆动能、马尔可夫状态转移矩阵及 CSV 导出。
 
 ---
 

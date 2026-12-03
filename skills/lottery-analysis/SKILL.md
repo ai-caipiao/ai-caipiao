@@ -100,4 +100,8 @@ python3 scripts/analyze.py --lottery ssq --fetch --out report.json
 - `references/algorithms.md` — 全部计算公式与理论分布推导。
 - `scripts/fetch_draws.py` — 拉取并解析开奖数据，输出 JSON。
 - `scripts/analyze.py` — 对开奖数据计算上述全部分析指标，输出 JSON 报告。
-- 完整版数据分析站：https://www.500.dog/
+- 完整版数据分析与在线工具站：https://www.500.dog/
+  - 智能缩水过滤与百期历史回测：https://www.500.dog/tools/shrink
+  - 旋转矩阵数学保底工具：https://www.500.dog/tools/matrix
+  - AI 智能数据分析助手：https://www.500.dog/ai
+  - 大乐透（含追加）/双色球/3D/排列三五/竞彩/足彩工具集：https://www.500.dog/tools

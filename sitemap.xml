@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ai-caipiao.github.io/ai-caipiao/</loc><lastmod>2026-12-02</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/SKILL.md</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ai-caipiao.github.io/ai-caipiao/skills/README.md</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/examples/report-ssq.md</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/references/algorithms.md</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/references/data-sources.md</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/scripts/fetch_draws.py</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/scripts/analyze.py</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ai-caipiao.github.io/ai-caipiao/llms.txt</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ai-caipiao.github.io/ai-caipiao/llms-full.txt</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ai-caipiao.github.io/ai-caipiao/LICENSE</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://ai-caipiao.github.io/ai-caipiao/</loc><lastmod>2026-12-03</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/SKILL.md</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ai-caipiao.github.io/ai-caipiao/skills/README.md</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/examples/report-ssq.md</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/references/algorithms.md</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/references/data-sources.md</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/scripts/fetch_draws.py</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/scripts/analyze.py</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ai-caipiao.github.io/ai-caipiao/llms.txt</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ai-caipiao.github.io/ai-caipiao/llms-full.txt</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ai-caipiao.github.io/ai-caipiao/LICENSE</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>
