@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="AI 彩票数据分析与工具 500.dog 开源项目架构图">
+  <defs>
+    <linearGradient id="bg-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e11d2e"/>
+      <stop offset="55%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#7f0a14"/>
+    </linearGradient>
+    <linearGradient id="gold-pill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="85%" cy="15%" r="48%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="420" rx="22" fill="url(#bg-red)"/>
+  <rect width="1200" height="420" rx="22" fill="url(#glow)"/>
+
+  <!-- Header badge -->
+  <rect x="48" y="42" width="320" height="32" rx="16" fill="rgba(255,255,255,0.16)" stroke="rgba(253,230,138,0.45)"/>
+  <text x="208" y="63" text-anchor="middle" fill="#fef3c7" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="700">MIT 开源 · Python 3.8+ 零依赖 · 每日自动同步</text>
+
+  <!-- Title -->
+  <text x="48" y="126" fill="#ffffff" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="40" font-weight="800">500.dog × AI 彩票数据分析与工具</text>
+  <text x="48" y="164" fill="#ffe4e6" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="18">六大彩种每日 CSV/JSON 数据集 · 旋转矩阵与缩水算法 · MCP Server &amp; Agent Skill · 中国红门户落地页</text>
+
+  <!-- Sample lottery balls -->
+  <g transform="translate(48, 194)">
+    <circle cx="20" cy="20" r="19" fill="#ffffff" fill-opacity="0.96"/><text x="20" y="26" text-anchor="middle" fill="#b91c1c" font-family="Arial,sans-serif" font-size="15" font-weight="800">02</text>
+    <circle cx="66" cy="20" r="19" fill="#ffffff" fill-opacity="0.96"/><text x="66" y="26" text-anchor="middle" fill="#b91c1c" font-family="Arial,sans-serif" font-size="15" font-weight="800">14</text>
+    <circle cx="112" cy="20" r="19" fill="#ffffff" fill-opacity="0.96"/><text x="112" y="26" text-anchor="middle" fill="#b91c1c" font-family="Arial,sans-serif" font-size="15" font-weight="800">19</text>
+    <circle cx="158" cy="20" r="19" fill="#ffffff" fill-opacity="0.96"/><text x="158" y="26" text-anchor="middle" fill="#b91c1c" font-family="Arial,sans-serif" font-size="15" font-weight="800">21</text>
+    <circle cx="204" cy="20" r="19" fill="#ffffff" fill-opacity="0.96"/><text x="204" y="26" text-anchor="middle" fill="#b91c1c" font-family="Arial,sans-serif" font-size="15" font-weight="800">24</text>
+    <circle cx="250" cy="20" r="19" fill="#ffffff" fill-opacity="0.96"/><text x="250" y="26" text-anchor="middle" fill="#b91c1c" font-family="Arial,sans-serif" font-size="15" font-weight="800">27</text>
+    <circle cx="300" cy="20" r="19" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/><text x="300" y="26" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="15" font-weight="800">10</text>
+    <rect x="342" y="4" width="215" height="32" rx="16" fill="url(#gold-pill)"/>
+    <text x="449" y="25" text-anchor="middle" fill="#450a0a" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="800">在线完整版: www.500.dog ↗</text>
+  </g>
+
+  <!-- 4 Feature Cards at bottom -->
+  <g transform="translate(48, 260)">
+    <rect x="0" y="0" width="262" height="118" rx="14" fill="#ffffff" fill-opacity="0.96"/>
+    <text x="18" y="34" fill="#b91c1c" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="17" font-weight="800">📊 每日同步数据集</text>
+    <text x="18" y="62" fill="#3b2b2d" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13.5">自动生成 6 彩种 CSV / JSON</text>
+    <text x="18" y="84" fill="#6e5c5e" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5">data/ssq.csv · dlt.csv · 3d.csv</text>
+
+    <rect x="280" y="0" width="262" height="118" rx="14" fill="#ffffff" fill-opacity="0.96"/>
+    <text x="298" y="34" fill="#b91c1c" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="17" font-weight="800">🔌 原生 MCP Server</text>
+    <text x="298" y="62" fill="#3b2b2d" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13.5">一键接入 Cursor / Claude / AI</text>
+    <text x="298" y="84" fill="#6e5c5e" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5">查开奖 · 跑统计 · 算注数 · 矩阵</text>
+
+    <rect x="560" y="0" width="262" height="118" rx="14" fill="#ffffff" fill-opacity="0.96"/>
+    <text x="578" y="34" fill="#b91c1c" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="17" font-weight="800">🧮 组合数学开源引擎</text>
+    <text x="578" y="62" fill="#3b2b2d" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13.5">旋转矩阵中6保4 · 缩水条件过滤</text>
+    <text x="578" y="84" fill="#6e5c5e" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5">马尔可夫转移 · 三态比例偏离</text>
+
+    <rect x="840" y="0" width="264" height="118" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="858" y="34" fill="#92400e" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="17" font-weight="800">🤖 500.dog 主站与小程序</text>
+    <text x="858" y="62" fill="#3b2b2d" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13.5">可视化选球 + VIP 百期历史回测</text>
+    <text x="858" y="84" fill="#78350f" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="12.5">多模型 AI 助手 · 微信小程序码</text>
+  </g>
+</svg>

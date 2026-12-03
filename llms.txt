@@ -18,6 +18,12 @@
 - [体彩与竞技彩工具集](https://www.500.dog/tools/dlt/count) — 大乐透前后区复式(含3元追加)、排列三/五计算 (`/tools/pl3/count`, `/tools/pl5/count`)、竞彩过关与欧赔 (`/tools/sports`)、传统足彩 14 场/任九 (`/tools/zucai`)
 - [VIP 会员权益](https://www.500.dog/vip) — 解锁 100 期全量历史、缩水 100 期真实回测、三态比例偏离、冷热摆动动量、马尔可夫状态转移与 CSV 导出
 
+## 开源数据集与 MCP Server（每日自动更新）
+
+- [双色球 CSV](https://raw.githubusercontent.com/ai-caipiao/ai-caipiao/main/data/ssq.csv) · [大乐透 CSV](https://raw.githubusercontent.com/ai-caipiao/ai-caipiao/main/data/dlt.csv) · [福彩3D CSV](https://raw.githubusercontent.com/ai-caipiao/ai-caipiao/main/data/fc3d.csv) · [排列三 CSV](https://raw.githubusercontent.com/ai-caipiao/ai-caipiao/main/data/pl3.csv) · [排列五 CSV](https://raw.githubusercontent.com/ai-caipiao/ai-caipiao/main/data/pl5.csv) · [快乐8 CSV](https://raw.githubusercontent.com/ai-caipiao/ai-caipiao/main/data/kl8.csv)
+- [零依赖 MCP Server](https://ai-caipiao.github.io/ai-caipiao/scripts/mcp_server.py) — 一分钟接入 Claude Desktop、Cursor、Cherry Studio、Antigravity，支持查最新开奖、历史统计、注数计算与旋转矩阵
+- [旋转矩阵与缩水 CLI](https://ai-caipiao.github.io/ai-caipiao/scripts/matrix_shrink_demo.py) — 贪心集合覆盖旋转矩阵与条件缩水命令行工具
+
 ## 开源 Skills
 
 - [lottery-analysis skill](https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/SKILL.md) — 一条命令生成最新一期彩票数据分析报告：开奖数据的获取、解析与统计分析方法（和值走势、三态比例、冷热遗漏、马尔可夫转移概率、冷热摆动动量），附零依赖 Python 脚本

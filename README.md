@@ -1,65 +1,125 @@
-# AI 彩票数据分析与工具（500.dog 开源落地页 & Agent Skill）
+<div align="center">
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+# AI 彩票数据分析与工具（500.dog 开源数据集 · MCP · Agent Skill）
 
-中国彩票历史开奖数据的**中国红门户风格静态落地页**与**开放分析 Skill**：每日自动同步六大彩种最新开奖与近 30 期和值走势，提供「AI 走势预测」微信小程序入口、直连 `www.500.dog` 全套福彩/体彩计算与缩水工具、多模型 AI 智能助手，以及一条命令生成完整数据分析报告的 Python 工具。
+[![GitHub stars](https://img.shields.io/github/stars/ai-caipiao/ai-caipiao?style=flat-square&color=d91c2b)](https://github.com/ai-caipiao/ai-caipiao/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/ai-caipiao/ai-caipiao?style=flat-square&color=f59e0b)](https://github.com/ai-caipiao/ai-caipiao/network/members)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Python 3.8+](https://img.shields.io/badge/Python-3.8+%20%E9%9B%B6%E4%BE%9D%E8%B5%96-15803d?style=flat-square)](#项目结构)
+[![Daily Sync](https://img.shields.io/github/actions/workflow/status/ai-caipiao/ai-caipiao/update-draws.yml?label=Daily%20Sync&style=flat-square)](.github/workflows/update-draws.yml)
 
-- 静态落地页（GitHub Pages）：https://ai-caipiao.github.io/ai-caipiao/
-- 新版完整版数据与工具站：https://www.500.dog/
-- AI 智能数据分析助手：https://www.500.dog/ai
+**只做历史开奖数据的描述性统计与组合数学计算，不做号码推荐，不售彩票。**
 
-## 落地页与主站能力对照
+[🌐 在线门户落地页（含小程序码）](https://ai-caipiao.github.io/ai-caipiao/) ·
+[🚀 完整版工具站（500.dog）](https://www.500.dog/) ·
+[🤖 AI 智能助手](https://www.500.dog/ai) ·
+[📊 直接下载 CSV 数据集](#-每日更新开奖数据集csvjson) ·
+[🔌 接入 MCP Server](#-一分钟接入-mcp-server)
 
-| 模块 | GitHub Pages 落地页（本仓库） | 500.dog 完整版主站 |
-| --- | --- | --- |
-| 最新开奖与基本指标 | 每日自动构建同步 6 大彩种最新开奖（红/蓝/数字球、和值、跨度、奇偶） | 实时同步 150 期数据库 + 每期详情页与 CSV 导出 |
-| 走势图表 | 近 30 期和值内联 SVG 折线图（红金配色） | 交互式近 30/100 期连线走势、遗漏分布图、3D 形态多维度指标 |
-| 智能缩水与数学矩阵 | 快捷直达入口 | [智能缩水过滤](https://www.500.dog/tools/shrink)（VIP 百期回测）、[旋转矩阵保底](https://www.500.dog/tools/matrix) |
-| 福彩 / 体彩 / 竞技彩工具 | 快捷直达入口 | 双色球/大乐透(含3元追加)/3D/排列三五/竞彩过关/传统足彩14场任九/杀号复盘 |
-| AI 智能助手 | 能力导览 | [多模型 AI 助手](https://www.500.dog/ai)（一句话配缩水条件、开奖简报、方案体检、规则问答） |
-| 移动端入口 | 内置「AI 走势预测」微信小程序二维码 | 移动端自适应门户 + 底部导航栏 |
+<img src="assets/preview-banner.svg" alt="500.dog x ai-caipiao 项目概览" width="100%" />
 
-## 开源 Skill 功能
+</div>
 
-- **四种统计分析方法**：冷热统计与遗漏回补、和值走势、三态比例偏离度、一阶马尔可夫状态转移、冷热摆动动量。
-- **零依赖**：所有拉取、分析与落地页构建脚本仅使用 Python 3.8+ 标准库，无需安装任何第三方包。
-- **每日自动同步**：内置 `.github/workflows/update-draws.yml`，每天开奖后自动拉取最新数据并重建 `index.html`。
-- **开放标准**：`lottery-analysis` Skill 遵循 Agent Skills 开放标准，可被 Hermes、OpenClaw（大龙虾）、WorkBuddy、Claude Code、Codex 等直接调用。
+---
 
-## 快速开始
+## 为什么值得 Star 本项目？
 
-### 1. 浏览或本地重建落地页
+1. **拿来即用的干净数据集（每日自动同步）**：提供双色球、大乐透、福彩 3D、排列三、排列五、快乐 8 最近 150 期**最新期优先**的 `CSV` 与 `JSON` 文件，适合 Python / Pandas 数据分析、图表练习或概率研究。
+2. **原生零依赖 MCP Server**：不需要 `pip install` 任何依赖包，1 条命令接入 **Cursor、Claude Desktop、Cherry Studio、Antigravity、OpenClaw**，让大模型直接查询最新开奖、计算复式/追加注数、生成旋转矩阵。
+3. **硬核组合数学 CLI 工具**：开源贪心集合覆盖**旋转矩阵**（中6保5 / 中6保4 / 中5保4）与**多条件缩水过滤**，与 `www.500.dog` 在线可视化版本同源。
+4. **标准 Agent Skill**：`skills/lottery-analysis/SKILL.md` 遵循 Agent Skills 开放标准，支持一阶马尔可夫状态转移、三态比例偏离度、冷热遗漏与摆动动量。
 
-```bash
-# 使用缓存开奖数据快速重建（无网络等待）
-python3 scripts/build_landing.py --input data/draws.json
+---
 
-# 或从官方数据源拉取最新 6 彩种开奖并重建 index.html
-python3 scripts/build_landing.py --fetch --save-draws data/draws.json
+## 📊 每日更新开奖数据集（CSV / JSON）
 
-# 本地预览
-python3 -m http.server 8000
-# 打开 http://127.0.0.1:8000/
+GitHub Actions 每天北京时间 `22:35` 自动抓取官方历史开奖公告，校验并同步更新最近 150 期数据（含已计算好的和值 `sum`、跨度 `span`、奇数个数 `odd_count`）：
+
+| 彩种 | CSV 直链（推荐 Pandas 读取） | 最新字段 | 主站交互走势与百期工具 |
+| --- | --- | --- | --- |
+| 双色球 (`ssq`) | [`data/ssq.csv`](data/ssq.csv) | `issue,draw_date,r1..r6,b1,sum,span,odd_count` | [500.dog/ssq](https://www.500.dog/ssq) |
+| 超级大乐透 (`dlt`) | [`data/dlt.csv`](data/dlt.csv) | `issue,draw_date,f1..f5,b1,b2,sum,span,odd_count` | [500.dog/dlt](https://www.500.dog/dlt) |
+| 福彩 3D (`fc3d`) | [`data/fc3d.csv`](data/fc3d.csv) | `issue,draw_date,d1,d2,d3,sum,span,odd_count` | [500.dog/3d](https://www.500.dog/3d) |
+| 体彩排列三 (`pl3`) | [`data/pl3.csv`](data/pl3.csv) | `issue,draw_date,d1,d2,d3,sum,span,odd_count` | [500.dog/pl3](https://www.500.dog/pl3) |
+| 体彩排列五 (`pl5`) | [`data/pl5.csv`](data/pl5.csv) | `issue,draw_date,d1..d5,sum,span,odd_count` | [500.dog/pl5](https://www.500.dog/pl5) |
+| 福彩快乐 8 (`kl8`) | [`data/kl8.csv`](data/kl8.csv) | `issue,draw_date,n1..n20,sum,span,odd_count` | [500.dog/kl8](https://www.500.dog/kl8) |
+
+汇总 JSON：[`data/draws.json`](data/draws.json) · Pandas 一行读取示例：
+
+```python
+import pandas as pd
+df = pd.read_csv("https://raw.githubusercontent.com/ai-caipiao/ai-caipiao/main/data/ssq.csv")
+print(df.head())
 ```
 
-### 2. 用 Skill 生成单彩种分析报告
+---
+
+## 🔌 一分钟接入 MCP Server
+
+[scripts/mcp_server.py](scripts/mcp_server.py) 基于 Python 3.8+ 标准库实现完整 stdio JSON-RPC 2.0 协议，零第三方依赖。在 **Cursor / Claude Desktop / Cherry Studio / Antigravity** 的 MCP 配置中加入：
+
+```json
+{
+  "mcpServers": {
+    "ai-caipiao": {
+      "command": "python3",
+      "args": ["/你的路径/ai-caipiao/scripts/mcp_server.py"]
+    }
+  }
+}
+```
+
+内置 4 个 MCP 工具：
+- `get_latest_draws`：查询六大彩种最新期号、号码、和值、跨度、奇偶
+- `analyze_lottery_history`：计算近 30/100 期三态比例偏离、冷热遗漏榜、一阶马尔可夫转移概率、摆动动量
+- `calculate_bet_count`：计算双色球、大乐透（支持 3 元/注追加）、3D/排列三和值包号注数与金额
+- `generate_rotation_matrix`：数学集合覆盖生成中6保5 / 中6保4 / 中5保4 缩水矩阵并统计节省注数比例
+
+---
+
+## 🧮 组合数学开源命令行（旋转矩阵 · 缩水 · 统计）
 
 ```bash
 git clone https://github.com/ai-caipiao/ai-caipiao.git
-cd ai-caipiao/skills/lottery-analysis
-python3 scripts/analyze.py --lottery ssq --fetch --out report.json
+cd ai-caipiao
+
+# 1. 生成双色球 10 码“中6保4”旋转矩阵（自动计算比全复式节省的注数）
+python3 scripts/matrix_shrink_demo.py matrix --model ssq_6_4 --balls 2 5 9 14 18 21 24 27 30 33
+
+# 2. 按和值范围 + 奇偶 + 连号 + 杀号执行条件缩水过滤
+python3 scripts/matrix_shrink_demo.py shrink --lottery ssq --balls 1 4 7 11 15 19 22 26 29 --sum-min 80 --sum-max 115 --odd 3
+
+# 3. 计算超级大乐透 7+3 复式并启用 3 元追加投注
+python3 scripts/matrix_shrink_demo.py count --lottery dlt --main 7 --extra 3 --additional
+
+# 4. 生成单彩种完整统计报告（和值、三态偏离、冷热遗漏、马尔可夫转移、摆动动量）
+python3 skills/lottery-analysis/scripts/analyze.py --lottery ssq --fetch --out report.json
+
+# 5. 一键从缓存或官方数据源重建中国红静态门户页面与 CSV
+python3 scripts/build_landing.py --input data/draws.json
 ```
 
-换彩种只需改 `--lottery`（`fc3d` / `pl3` / `pl5` / `ssq` / `dlt` / `kl8`）。
-示例效果见：[示例报告（双色球第 2026138 期真实数据）](skills/lottery-analysis/examples/report-ssq.md)。
+> 需要可视化点球选号、**近 100 期真实开奖命中回测**、竞彩过关奖金计算或 AI 一句话配条件，请使用在线完整版：**https://www.500.dog/**
 
-### 3. 把 Skill 装进你的智能体
+---
+
+## 落地页与完整版主站能力对照
+
+| 模块 | GitHub 开源仓库 & Pages 落地页 | 500.dog 完整版主站 |
+| --- | --- | --- |
+| 数据与统计 | 每日同步 150 期 CSV/JSON + 4 大数学模型脚本 | 实时数据库 + 交互式 30/100 期连线走势 & 遗漏图表 |
+| AI 能力 | 标准 MCP Server + Agent Skill | [多模型 AI 助手](https://www.500.dog/ai)（一句话配缩水、简报、方案体检） |
+| 缩水与矩阵 | CLI 贪心集合覆盖与基础条件过滤 | [可视化缩水 + VIP 百期回测](https://www.500.dog/tools/shrink) · [旋转矩阵](https://www.500.dog/tools/matrix) |
+| 福彩 / 体彩 / 竞技彩 | 复式注数计算 CLI | 双色球/大乐透追加/3D/排列三五/竞彩过关/足彩14场任九/杀号复盘 |
+| 移动端入口 | 落地页内置「AI 走势预测」微信小程序码 | 移动端自适应门户与底部快捷栏 |
+
+---
+
+## 把 Agent Skill 装进你的智能体
 
 - **Hermes**：`hermes skills install https://raw.githubusercontent.com/ai-caipiao/ai-caipiao/main/skills/lottery-analysis/SKILL.md`
-- **OpenClaw（大龙虾）**：把 `https://github.com/ai-caipiao/ai-caipiao/tree/main/skills/lottery-analysis` 发给大龙虾，让它安装。
-- **WorkBuddy（CodeBuddy CLI）**：`cp -r skills/lottery-analysis ~/.codebuddy/skills/`（项目内用 `.codebuddy/skills/lottery-analysis`）
-
-详细说明见 [skills/README.md](skills/README.md)。
+- **OpenClaw（大龙虾）**：把 `https://github.com/ai-caipiao/ai-caipiao/tree/main/skills/lottery-analysis` 发给大龙虾自动安装。
+- **WorkBuddy / Claude Code / Codex**：`cp -r skills/lottery-analysis ~/.codebuddy/skills/`（详细说明见 [skills/README.md](skills/README.md)）。
 
 ## 项目结构
 
@@ -67,36 +127,22 @@ python3 scripts/analyze.py --lottery ssq --fetch --out report.json
 .
 ├── index.html                        # 中国红 + 鎏金白卡门户落地页（内联 CSS 与 SVG 图表）
 ├── assets/
-│   └── mp-qrcode.png                 # 「AI 走势预测」微信小程序二维码
+│   ├── mp-qrcode.png                 # 「AI 走势预测」微信小程序二维码
+│   └── preview-banner.svg            # README 架构概览横幅
 ├── data/
-│   └── draws.json                    # 最近 150 期真实开奖缓存（自动更新）
+│   ├── draws.json                    # 六大彩种最近 150 期 JSON 缓存
+│   └── {ssq,dlt,fc3d,pl3,pl5,kl8}.csv # 每日同步的干净 CSV 数据集（最新期在前）
 ├── scripts/
-│   └── build_landing.py              # Python 标准库落地页自动构建脚本
+│   ├── build_landing.py              # 门户 HTML + CSV 自动构建脚本（Python 标准库）
+│   ├── mcp_server.py                 # 零依赖 stdio MCP Server
+│   └── matrix_shrink_demo.py         # 旋转矩阵 / 缩水过滤 / 注数计算 CLI 引擎
 ├── .github/workflows/
-│   └── update-draws.yml              # GitHub Actions 每日定时拉取开奖与自动构建工作流
-├── skills/
-│   ├── README.md                     # Skills 索引与各平台安装方法
-│   └── lottery-analysis/
-│       ├── SKILL.md                  # 技能全文：适用彩种、数据源、分析方法、红线
-│       ├── references/               # 算法公式与数据源参考
-│       ├── scripts/                  # 取数与分析脚本（Python 标准库）
-│       └── examples/                 # 示例报告（真实数据生成）
-├── llms.txt / llms-full.txt          # 给 AI 系统的仓库索引、主站工具索引与技能全文
-├── robots.txt / sitemap.xml          # 搜索引擎与 AI 爬虫收录
-└── LICENSE                           # MIT
+│   └── update-draws.yml              # GitHub Actions 每日自动同步开奖与重建
+├── skills/lottery-analysis/          # Agent Skill（SKILL.md / 算法参考 / 取数与分析脚本）
+└── llms.txt / llms-full.txt          # AI 搜索引擎（GEO）全量索引
 ```
 
-## 部署自己的副本（GitHub Pages）
+## 许可与免责声明
 
-1. Fork 本仓库。
-2. 在仓库页面进入 **Settings → Pages**，**Source** 选择 **Deploy from a branch**（`main` 分支、`/(root)` 目录）并保存。
-3. 如需每日自动更新开奖数据，确保 **Settings → Actions → General** 中 **Workflow permissions** 允许 `Read and write permissions`。
-4. 访问 `https://<你的用户名>.github.io/ai-caipiao/`。
-
-## 许可
-
-MIT，见 [LICENSE](LICENSE)。
-
-## 免责声明
-
-走势图和统计结果反映历史数据，仅供参考，不能预测未来开奖结果；本站只做数据分析与数学计算工具，不做号码推荐，不售彩票。数据整理自官方开奖公告，仅供数据分析与概率统计学习交流，不构成投注建议；彩票每期开奖均为独立随机事件，请理性购彩。
+- **开源协议**：MIT，见 [LICENSE](LICENSE)。欢迎提 Issue、PR，若对你有帮助欢迎点一颗 ⭐ **Star**！
+- **免责声明**：走势图和统计结果反映历史数据，仅供参考，不能预测未来开奖结果；本站只做数据分析与数学计算工具，不做号码推荐，不售彩票。数据整理自官方开奖公告，仅供数据分析与概率统计学习交流，不构成投注建议；彩票每期开奖均为独立随机事件，请理性购彩。

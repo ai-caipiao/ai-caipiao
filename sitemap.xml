@@ -10,5 +10,9 @@
   <url><loc>https://ai-caipiao.github.io/ai-caipiao/skills/lottery-analysis/scripts/analyze.py</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ai-caipiao.github.io/ai-caipiao/llms.txt</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ai-caipiao.github.io/ai-caipiao/llms-full.txt</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ai-caipiao.github.io/ai-caipiao/scripts/mcp_server.py</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ai-caipiao.github.io/ai-caipiao/scripts/matrix_shrink_demo.py</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ai-caipiao.github.io/ai-caipiao/data/ssq.csv</loc><lastmod>2026-12-03</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ai-caipiao.github.io/ai-caipiao/data/dlt.csv</loc><lastmod>2026-12-03</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://ai-caipiao.github.io/ai-caipiao/LICENSE</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

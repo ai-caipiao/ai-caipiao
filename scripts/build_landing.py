@@ -9,6 +9,7 @@ Usage:
     python3 scripts/build_landing.py --input data/draws.json
 """
 import argparse
+import csv
 import html
 import json
 import os
@@ -611,11 +612,12 @@ h2{{font-size:clamp(20px,2.5vw,24px);color:var(--ink);letter-spacing:-.02em}}
     </div>
     <div class="skill-box">
       <div>
-        <strong>⚡ 把 <code>lottery-analysis</code> Skill 装进你的 AI 智能体（Hermes / Claude Code / Codex / OpenClaw）</strong>
-        <div><code>python3 skills/lottery-analysis/scripts/analyze.py --lottery ssq --fetch --out report.json</code></div>
+        <strong>⚡ 开源生态：MCP Server · 每日更新 CSV 数据集 · Agent Skill（Claude / Cursor / Hermes / OpenClaw）</strong>
+        <div><code>python3 scripts/mcp_server.py</code> &nbsp;|&nbsp; <code>python3 skills/lottery-analysis/scripts/analyze.py --lottery ssq --fetch</code></div>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn gold btn-sm" href="https://github.com/ai-caipiao/ai-caipiao/blob/main/skills/lottery-analysis/SKILL.md" target="_blank" rel="noopener">查看 SKILL.md ↗</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn gold btn-sm" href="https://github.com/ai-caipiao/ai-caipiao/tree/main/data" target="_blank" rel="noopener">CSV 数据集 ↗</a>
+        <a class="btn hero-ghost btn-sm" href="https://github.com/ai-caipiao/ai-caipiao/blob/main/skills/lottery-analysis/SKILL.md" target="_blank" rel="noopener">SKILL.md ↗</a>
         <a class="btn hero-ghost btn-sm" href="https://github.com/ai-caipiao/ai-caipiao" target="_blank" rel="noopener">GitHub 源码 ↗</a>
       </div>
     </div>
@@ -659,12 +661,44 @@ document.addEventListener('click', function (e) {{
 """
 
 
+def csv_headers(key):
+    if key == "ssq":
+        return ["issue", "draw_date", "r1", "r2", "r3", "r4", "r5", "r6", "b1", "sum", "span", "odd_count"]
+    if key == "dlt":
+        return ["issue", "draw_date", "f1", "f2", "f3", "f4", "f5", "b1", "b2", "sum", "span", "odd_count"]
+    if key in ("fc3d", "pl3"):
+        return ["issue", "draw_date", "d1", "d2", "d3", "sum", "span", "odd_count"]
+    if key == "pl5":
+        return ["issue", "draw_date", "d1", "d2", "d3", "d4", "d5", "sum", "span", "odd_count"]
+    return ["issue", "draw_date", *[f"n{i}" for i in range(1, 21)], "sum", "span", "odd_count"]
+
+
+def export_csvs(draws_by_key, data_dir):
+    os.makedirs(data_dir, exist_ok=True)
+    for meta in LOTTERY_META:
+        key = meta["key"]
+        draws = sorted(draws_by_key.get(key, []), key=lambda d: d["issue"], reverse=True)
+        out_path = os.path.join(data_dir, f"{key}.csv")
+        headers = csv_headers(key)
+        pad2 = key in ("ssq", "dlt", "kl8")
+        with open(out_path, "w", encoding="utf-8", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(headers)
+            for d in draws:
+                facts = analyze.draw_facts(key, d["numbers"])
+                nums = [fmt_ball(n, pad2=pad2) for n in d["numbers"]]
+                writer.writerow([d["issue"], d["date"], *nums, facts["sum"], facts["span"], facts["odd"]])
+        print(f"Exported CSV: {out_path} ({len(draws)} rows)", file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", default=None, help="Existing draws JSON path (skip network fetch)")
     ap.add_argument("--fetch", action="store_true", help="Fetch latest draws from data.17500.cn")
     ap.add_argument("--save-draws", default=os.path.join(ROOT, "data", "draws.json"),
                     help="Where to cache fetched draws JSON")
+    ap.add_argument("--csv-dir", default=os.path.join(ROOT, "data"),
+                    help="Directory to export per-lottery CSV datasets (empty string to skip)")
     ap.add_argument("--out", default=os.path.join(ROOT, "index.html"), help="Output HTML path")
     args = ap.parse_args()
 
@@ -682,6 +716,9 @@ def main():
     else:
         with open(args.input, encoding="utf-8") as f:
             draws_by_key = json.load(f)
+
+    if args.csv_dir:
+        export_csvs(draws_by_key, args.csv_dir)
 
     tz_cn = timezone(timedelta(hours=8))
     build_date = datetime.now(tz_cn).strftime("%Y-%m-%d %H:%M")
